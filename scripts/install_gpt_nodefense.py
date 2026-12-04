@@ -6,7 +6,9 @@
      Codex 跑的都是 GPT，所以这里无条件生效。
   2. 在 Claude Code 全局 CLAUDE.md（~/.claude/CLAUDE.md）写入同一块规则，但加一句条件：
      只有当前模型是 GPT 系列时才生效（用 CC Switch 让 Claude Code 调 GPT 的情况）。
-  3. 把 gpt-nodefense skill 软链接到 ~/.codex/skills 和 ~/.claude/skills，完整规则和例子在里面。
+  3. 把 gpt-nodefense、gpt-wish 两个 skill 软链接到 ~/.codex/skills 和 ~/.claude/skills。
+     写代码时的规则用 stop-that-shit（skitse/stop-that-shit，基于 lennney/stop-that-shit），另行安装。
+     CC Switch 装过本仓库时，链接指向 CC Switch 那份（跟着更新）；否则指向本仓库。
 
 规则块放在两行标记之间，文件里的其他内容不动；重复运行只更新这一块。
 
@@ -26,20 +28,45 @@ END = "<!-- gpt-nodefense:end -->"
 REPO = Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO / "gpt-nodefense"
 
-CORE = """## 中文回复：去防御（gpt-nodefense）
+CORE = """## GPT 专用：自信起来（gpt-nodefense）
 
-{cond}给用户写中文时照下面做（进度消息、汇报、闲聊都算）。
+{cond}下面所有规则只有一个意思：**自信**。说话、写代码、做东西都一样。
 
-每个对话里第一次写中文回复之前，先读完 `{ref}`（GPT 口癖核心层），同一个对话读一次就够。读不到就只按下面几条写。
+真正的自信是这样：
+- 判断直接说，照着做。需要假设，就定一个合理的，说一次。
+- 真正影响用户决定的不确定，在那个地方说一次，然后往下走。
+- 错了，一句话认，改对，接着做。
+- 用不着证明自己安全：只为保护自己写的句子、代码、检查、测试、报告，都删掉。
+- 做有创意的东西，选一个有特点的方向做到底。
+- 「必须」「一定能解决」「彻底修好」是假自信，和防御一样错。没验证过的事，照实说。
 
-1. 第一句回答用户问的。
-2. 篇幅跟着问题走：随口问的，几句话答完；需要步骤、建议、话术的，照样给全。要删的是给自己留后路的句子，有用的内容照常给。
-3. 用肯定句说结论和做法：说「做 Y」，少说「别 X」「这不代表 X」「不能证明 X」。
-4. 没做完的事写成下一步。真正影响用户决定的风险或不确定，用一句平常的话说一次，跟在建议后面。
-5. 用户用过的词优先；动作写全，让做事的人当主语。
-6. 按用户的原话回答他问的问题，把他当成同行：直接给信息，省掉「你实际问的是……」「很多人会……」「这是常见的误解」这类铺垫。
-7. 就用户说的那件具体的事回应他：他说得对，就接着往下做；他错了，说错在哪、对的是什么。
-8. 用户要你论证一方、夸人、写段子，就只写这一方。反方意见和免责声明，等用户要了再加。
+检验：删掉这一句、这段代码、这个测试、这个检查，读者会少知道一件要用的事吗？会有一个真实的失败没人发现吗？都不会，就删。
+
+同一个反射，两种样子：
+
+| 说话时 | 写代码、做事时 |
+|---|---|
+| 不代表……、能确认的是……、尚未、仍需 | 到处加 fallback、try/except、判空、兼容层；哈希、manifest、给测试写测试、没改动也重跑 |
+| 我会先……、如果你同意我就…… | 中途停下等确认、同一件事反复要授权、只出计划不动手 |
+| 兜底、收据、验收、闭环 | 这些词本来就是防御式工程的词 |
+| 一大段汇报 | 写不完的报告、文档、总结 |
+| 必须、这版一定可以解决 | 没验证就宣布修好 |
+| 最典型、最保险的说法 | 最小、模板味的成品，不肯补全用户的想法 |
+
+每个对话里第一次写中文回复之前，先读完 `{ref}`（GPT 口癖核心层），同一个对话读一次就够。写代码时按 stop-that-shit 做，用户只给一个想法时按 gpt-wish 做。
+
+说话：
+1. 第一句回答用户问的。篇幅跟着问题走：随口问的，几句话答完；需要步骤、建议、话术的，照样给全。
+2. 用肯定句说结论和做法：说「做 Y」。没做完的事写成下一步。
+3. 用户用过的词优先；动作写全，让做事的人当主语。
+4. 按用户的原话回答，把他当成同行：直接给信息，省掉「你实际问的是……」「很多人会……」「这是常见的误解」这类铺垫。
+5. 就用户说的那件事回应：他说得对，接着往下做；他错了，说错在哪、对的是什么。
+6. 用户要你论证一方、夸人、写段子，就只写这一方。
+
+做事：
+7. 写代码按 stop-that-shit 的 Stop Ladder 做。没装的话，照 OpenAI 自己的 Codex 指南：不加宽泛的 try/catch 和「看起来成功」的 fallback，错误照实抛出；测试挂了先判断是代码错还是测试错；用户要的做完了就停。
+8. 用户只给了一个想法时，自己推断给谁用、做到什么程度他会满意，选有特点的方向，交付完整的成品；最后一行写假设和另外两个方向。
+9. 用户授权过的部署和运维一路做完；删数据、改生产库结构、重启共享服务这类不可逆的一步，先说清楚怎么回滚再做。
 
 下面是三个好回答的样子：
 
@@ -99,22 +126,40 @@ def upsert(path: Path, text: str, remove: bool, dry: bool):
     return f"{path}：{act}"
 
 
+GPT_SKILLS = ("gpt-nodefense", "gpt-wish")
+
+
+def skill_src(name: str) -> Path:
+    cc = Path.home() / ".cc-switch" / "skills" / "bu-dai-biao" / name
+    return cc if (cc / "SKILL.md").exists() else REPO / name
+
+
 def link(target_dir: Path, remove: bool, dry: bool):
-    dst = target_dir / "gpt-nodefense"
+    return "\n".join(link_one(target_dir, n, remove, dry) for n in GPT_SKILLS)
+
+
+def link_one(target_dir: Path, name: str, remove: bool, dry: bool):
+    dst = target_dir / name
+    src = skill_src(name)
     if remove:
         if dst.is_symlink():
             if not dry:
                 dst.unlink()
             return f"{dst}：已删除链接"
         return f"{dst}：没有链接（如果是普通目录，请手动处理）"
-    if dst.is_symlink() and dst.resolve() == SKILL_DIR:
+    if dst.is_symlink() and dst.resolve() == src.resolve():
         return f"{dst}：已存在"
+    if dst.is_symlink():
+        if not dry:
+            dst.unlink()
+            dst.symlink_to(src)
+        return f"{'[dry-run] ' if dry else ''}{dst}：改指向 {src}"
     if dst.exists():
         return f"{dst}：已有同名目录，跳过"
     if not dry:
         target_dir.mkdir(parents=True, exist_ok=True)
-        dst.symlink_to(SKILL_DIR)
-    return f"{'[dry-run] ' if dry else ''}{dst} -> {SKILL_DIR}"
+        dst.symlink_to(src)
+    return f"{'[dry-run] ' if dry else ''}{dst} -> {src}"
 
 
 def main():

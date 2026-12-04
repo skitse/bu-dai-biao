@@ -66,7 +66,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
 
 ## 相关
 
-要约束 GPT 自己说话（而不是改一份稿子），用同仓库的 `gpt-nodefense`，安装方法见 README。
+要约束 GPT 自己说话（而不是改一份稿子），用同仓库的 `gpt-nodefense`；GPT 写代码做过头用 stop-that-shit（skitse/stop-that-shit）；用户只给一个想法、要 GPT 补全发挥用 `gpt-wish`。安装方法见 README。
 
 ## 边界
 

@@ -140,6 +140,7 @@ GPT 去防御规则做了两轮盲评（21 道日常和工作汇报题，Claude 
 ```
 SKILL.md                    触发条件和流程
 gpt-nodefense/SKILL.md      GPT / Codex 常驻规则：去掉回复里的防御性表达
+gpt-wish/SKILL.md           GPT / Codex 许愿式请求：补全用户的想法，交付完整、有主见、有创意的成品
 references/
   gpt-codex.md              GPT / Codex 核心层（必读）：七类口癖，每类有细分句式表和例子，含 GPT-6.2
   gpt-codex-more.md         GPT / Codex 扩展层（按需）：按同样七类放全部例子、完整出处、版本数据表
@@ -161,6 +162,7 @@ evidence/
   oss-survey-2026-11.md     47 个开源 humanizer 的调研
   post-training-research.md 口癖和信息压缩从哪来：后训练相关研究
   gpt-6.2-2026-12.md        GPT-6.2 的社区反馈、两篇防御性写作论文、本机数据为什么不能用
+  gpt-wish-2026-12.md       gpt-wish 和写代码部分的依据：为什么改用 stop-that-shit、借鉴了谁、没借鉴什么
   rules-audit.md            各家 humanizer 规则逐条判定：哪些删、哪些留
   tools/                    重跑统计的脚本
 triggers/                   候选的一段式修正提示（待测试）
@@ -189,13 +191,39 @@ python3 scripts/install_gpt_nodefense.py --remove    # 撤销
 
 安装脚本做三件事：
 
-1. 在 `~/.codex/AGENTS.md` 写入 8 条核心规则，并要求每个对话第一次回复前先读核心层 `references/gpt-codex.md`（路径指向 CC Switch 装的那份，仓库更新后跟着更新）。Codex 跑的都是 GPT，所以每次对话都生效。
+1. 在 `~/.codex/AGENTS.md` 写入总原则「自信」、说话和做事的对照表，以及 9 条规则（6 条管说话，3 条管写代码、许愿式请求和部署），并要求每个对话第一次回复前先读核心层 `references/gpt-codex.md`（路径指向 CC Switch 装的那份，仓库更新后跟着更新）。Codex 跑的都是 GPT，所以每次对话都生效。
 2. 在 `~/.claude/CLAUDE.md` 写入同一组规则，附带条件「只在你是 GPT 系列模型时生效」，覆盖用 CC Switch 让 Claude Code 调 GPT 的情况。
-3. 把 `gpt-nodefense` 软链接到 `~/.codex/skills` 和 `~/.claude/skills`，完整规则和例子在里面。
+3. 把 `gpt-nodefense`、`gpt-wish` 软链接到 `~/.codex/skills` 和 `~/.claude/skills`，完整规则和例子在里面。写代码的规则用 stop-that-shit，另行安装（见下一节）。
 
 GPT 的清单分两层。核心层把所有口癖归成七类（否定句堆叠、防御与绝对、不像中文的词、播报与推进、废话与篇幅、排版、情感模板），每类有细分句式表和例子，GPT 写稿、改 GPT 的稿子、GPT 日常回复都必读；扩展层按同样七类放全部例子和完整出处，按需读。光有几条常驻规则不够：只给一句禁止指令，模型会把该留的风险删掉，或者补上编出来的内容（本仓库第一轮评测；arXiv 2610.36717 测到无依据的事实从 2 处涨到 51 处），所以要连例子一起读。
 
-GPT-6.2：社区反馈它的防御腔更重，而且多了两种形式，把用户的话说大再反驳、主动补反方和免责，已经收进核心层 A10、A11 和 `gpt-nodefense` 第 7、8 条。这些都来自使用者的体验，还没有人公布过同题统计；本机的 6.2 会话已经装了规则，也测不出原始强弱，见 `evidence/gpt-6.2-2026-12.md`。
+GPT-6.2：社区反馈它的防御腔更重，而且多了两种形式，把用户的话说大再反驳、主动补反方和免责，已经收进核心层 A10、A11 和常驻规则「说话」的第 5、6 条。这些都来自使用者的体验，还没有人公布过同题统计；本机的 6.2 会话已经装了规则，也测不出原始强弱，见 `evidence/gpt-6.2-2026-12.md`。
+
+### 一个词：自信
+
+GPT 的口癖、写代码时的防御、不肯发挥，是同一个反射：怕自信地出错，就在话里、在代码里都给自己留后路；偏好数据又把输出压向最典型、最保险的答案。所以 GPT 的几个部分（gpt-nodefense、gpt-wish 和 stop-that-shit 的 fork）共用一条总原则，**自信**，写在常驻的 `gpt-nodefense` 最上面：判断直接说并照着做；真正的不确定说一次；错了一句话认、改对；只为保护自己写的句子、代码、测试、报告都删掉；创作时选一个有特点的方向做到底；「必须」「一定能解决」这类假自信和防御一样错。
+
+检验也是同一个：删掉这一句、这段代码、这个测试，读者会少知道一件要用的事吗？会有一个真实的失败没人发现吗？都不会，就删。
+
+| 说话时 | 写代码、做事时 |
+|---|---|
+| 不代表……、能确认的是……、尚未、仍需 | 到处 fallback、try/except、判空、兼容层；哈希、manifest、给测试写测试、没改动也重跑 |
+| 我会先……、如果你同意我就…… | 中途停下等确认、反复要授权、只出计划不动手 |
+| 兜底、收据、验收、闭环 | 这些词本来就是防御式工程的词 |
+| 必须、这版一定可以解决 | 没验证就宣布修好 |
+| 最典型、最保险的说法 | 最小、模板味的成品，不肯补全用户的想法 |
+
+### GPT 写代码别做过头：用 stop-that-shit
+
+GPT 不光说话防御，做事也防御：加一堆吞异常和兜底，把小任务扩成大工程，配 fixture、冒烟测试、哈希、manifest，没改动也重跑验收（openai/codex #6356、#12225、#65147、#65643）。这一块不自己重写，用 [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit)（MIT）：它的 Stop Ladder 按效果判断防御，保留有效的保护，作用不明的既有保护先查再删，证据仍有效就复用，已给的授权不再要。
+
+本仓库维护一个 fork（skitse/stop-that-shit），只加东西不改结构：Stop Ladder 前加一节「Act with real confidence」（就是上面的「自信」），第 5 步补上「测试挂了先判断谁错，不改成 mock、不放宽断言」，另加 GPT 专用的 `references/gpt-confidence.md`（对照表、OpenAI Codex 指南原话、GPT-6.2 的报告、生产和运维的关卡）。
+
+### GPT 许愿也能实现（gpt-wish）
+
+用户只给一个想法时，GPT 常常不肯发挥：给骨架、给模板味的成品，或者先问一串问题。原因有两层：没有方向时模型从训练数据里最常见、最安全的中间取样（Anthropic 称为分布收敛），偏好数据又偏爱最典型的答案（Verbalized Sampling）。`gpt-wish` 的做法：自己推断主题、读者和用途；按合理假设先做，真卡住才问；从「最在意料之中」到「最出人意料」列几个方向，跳过最典型的；用一句话定下正面的方向，避免清单只当过滤器；心里立一把「世界一流」的尺子对照着改；交付完整的成品，最后写假设和另外两个方向。
+
+借鉴了 Anthropic 的 `frontend-design` 和相关文章、OpenAI 的 GPT-5 和 Codex 提示指南、Verbalized Sampling。也有不收的：karpathy-skills 的「不确定就问」「先写复现测试」是针对 Claude 写的，放到本来就问得多、测得多的 GPT 上方向正好反了。还没有在本仓库测过效果。详见 `evidence/gpt-wish-2026-12.md`。
 
 规则块放在两行标记之间，文件里原有的内容原样保留。只装 skill、不写 AGENTS.md 的话，长对话后几轮 GPT 会慢慢回到防御腔；molang163 实测 30 轮里有 3 轮回退，写进 AGENTS.md 后是 0 轮。
 
