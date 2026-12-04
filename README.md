@@ -141,7 +141,8 @@ GPT 去防御规则做了两轮盲评（21 道日常和工作汇报题，Claude 
 SKILL.md                    触发条件和流程
 gpt-nodefense/SKILL.md      GPT / Codex 常驻规则：去掉回复里的防御性表达
 references/
-  gpt-codex.md              GPT-6 / 6.1 与 Codex，从否定句堆叠讲起，附逐句标注的整段样本
+  gpt-codex.md              GPT / Codex 核心层（必读）：七类口癖，每类有细分句式表和例子，含 GPT-6.2
+  gpt-codex-more.md         GPT / Codex 扩展层（按需）：按同样七类放全部例子、完整出处、版本数据表
   deepseek.md               DeepSeek V4 长文、评论区短句模板、R1 / V3 华丽文风
   claude.md                 Claude 中文
   claude-en.md              Claude 英文，写英文论文时用
@@ -159,6 +160,7 @@ evidence/
   slopscore-2025.md         8 个模型同题英文语料的独有高频词
   oss-survey-2026-11.md     47 个开源 humanizer 的调研
   post-training-research.md 口癖和信息压缩从哪来：后训练相关研究
+  gpt-6.2-2026-12.md        GPT-6.2 的社区反馈、两篇防御性写作论文、本机数据为什么不能用
   rules-audit.md            各家 humanizer 规则逐条判定：哪些删、哪些留
   tools/                    重跑统计的脚本
 triggers/                   候选的一段式修正提示（待测试）
@@ -187,9 +189,13 @@ python3 scripts/install_gpt_nodefense.py --remove    # 撤销
 
 安装脚本做三件事：
 
-1. 在 `~/.codex/AGENTS.md` 写入 6 条核心规则。Codex 跑的都是 GPT，所以每次对话都生效。
+1. 在 `~/.codex/AGENTS.md` 写入 8 条核心规则，并要求每个对话第一次回复前先读核心层 `references/gpt-codex.md`（路径指向 CC Switch 装的那份，仓库更新后跟着更新）。Codex 跑的都是 GPT，所以每次对话都生效。
 2. 在 `~/.claude/CLAUDE.md` 写入同一组规则，附带条件「只在你是 GPT 系列模型时生效」，覆盖用 CC Switch 让 Claude Code 调 GPT 的情况。
 3. 把 `gpt-nodefense` 软链接到 `~/.codex/skills` 和 `~/.claude/skills`，完整规则和例子在里面。
+
+GPT 的清单分两层。核心层把所有口癖归成七类（否定句堆叠、防御与绝对、不像中文的词、播报与推进、废话与篇幅、排版、情感模板），每类有细分句式表和例子，GPT 写稿、改 GPT 的稿子、GPT 日常回复都必读；扩展层按同样七类放全部例子和完整出处，按需读。光有几条常驻规则不够：只给一句禁止指令，模型会把该留的风险删掉，或者补上编出来的内容（本仓库第一轮评测；arXiv 2610.36717 测到无依据的事实从 2 处涨到 51 处），所以要连例子一起读。
+
+GPT-6.2：社区反馈它的防御腔更重，而且多了两种形式，把用户的话说大再反驳、主动补反方和免责，已经收进核心层 A10、A11 和 `gpt-nodefense` 第 7、8 条。这些都来自使用者的体验，还没有人公布过同题统计；本机的 6.2 会话已经装了规则，也测不出原始强弱，见 `evidence/gpt-6.2-2026-12.md`。
 
 规则块放在两行标记之间，文件里原有的内容原样保留。只装 skill、不写 AGENTS.md 的话，长对话后几轮 GPT 会慢慢回到防御腔；molang163 实测 30 轮里有 3 轮回退，写进 AGENTS.md 后是 0 轮。
 

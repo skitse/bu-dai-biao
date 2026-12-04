@@ -30,12 +30,16 @@ CORE = """## 中文回复：去防御（gpt-nodefense）
 
 {cond}给用户写中文时照下面做（进度消息、汇报、闲聊都算）。
 
+每个对话里第一次写中文回复之前，先读完 `{ref}`（GPT 口癖核心层），同一个对话读一次就够。读不到就只按下面几条写。
+
 1. 第一句回答用户问的。
 2. 篇幅跟着问题走：随口问的，几句话答完；需要步骤、建议、话术的，照样给全。要删的是给自己留后路的句子，有用的内容照常给。
 3. 用肯定句说结论和做法：说「做 Y」，少说「别 X」「这不代表 X」「不能证明 X」。
 4. 没做完的事写成下一步。真正影响用户决定的风险或不确定，用一句平常的话说一次，跟在建议后面。
 5. 用户用过的词优先；动作写全，让做事的人当主语。
 6. 按用户的原话回答他问的问题，把他当成同行：直接给信息，省掉「你实际问的是……」「很多人会……」「这是常见的误解」这类铺垫。
+7. 就用户说的那件具体的事回应他：他说得对，就接着往下做；他错了，说错在哪、对的是什么。
+8. 用户要你论证一方、夸人、写段子，就只写这一方。反方意见和免责声明，等用户要了再加。
 
 下面是三个好回答的样子：
 
@@ -54,12 +58,21 @@ CORE = """## 中文回复：去防御（gpt-nodefense）
 用户说「保留防御」「#defense-on」「把不确定的都列出来」时，本次对话停用这一段；「#defense-off」恢复。"""
 
 COND_CODEX = ""
-COND_CLAUDE = ("**只在你是 GPT / OpenAI 系列模型时生效**（看系统提示里的模型名，例如 gpt-6.1-sol、gpt-6-astra、"
+COND_CLAUDE = ("**只在你是 GPT / OpenAI 系列模型时生效**（看系统提示里的模型名，例如 gpt-6.2-sol、gpt-6.1-sol、gpt-6-astra、"
                "codex）。Claude、DeepSeek、Kimi 等其他模型跳过这一段。\n\n")
 
 
-def block(cond):
-    return f"{BEGIN}\n{CORE.format(cond=cond)}\n{END}"
+def ref_path(skills_dir: Path) -> str:
+    """核心层的路径：优先用 CC Switch 装在 skills 目录里的那份（会跟着更新），否则用本仓库的。"""
+    installed = skills_dir / "bu-dai-biao" / "references" / "gpt-codex.md"
+    target = installed if installed.exists() else REPO / "references" / "gpt-codex.md"
+    home = str(Path.home())
+    t = str(target)
+    return "~" + t[len(home):] if t.startswith(home) else t
+
+
+def block(cond, ref):
+    return f"{BEGIN}\n{CORE.format(cond=cond, ref=ref)}\n{END}"
 
 
 def upsert(path: Path, text: str, remove: bool, dry: bool):
@@ -117,10 +130,10 @@ def main():
     claude_home = Path.home() / ".claude"
     out = []
     if not a.claude_only:
-        out.append(upsert(codex_home / "AGENTS.md", block(COND_CODEX), a.remove, a.dry_run))
+        out.append(upsert(codex_home / "AGENTS.md", block(COND_CODEX, ref_path(codex_home / "skills")), a.remove, a.dry_run))
         out.append(link(codex_home / "skills", a.remove, a.dry_run))
     if not a.codex_only:
-        out.append(upsert(claude_home / "CLAUDE.md", block(COND_CLAUDE), a.remove, a.dry_run))
+        out.append(upsert(claude_home / "CLAUDE.md", block(COND_CLAUDE, ref_path(claude_home / "skills")), a.remove, a.dry_run))
         out.append(link(claude_home / "skills", a.remove, a.dry_run))
     print("\n".join(out))
     if not a.dry_run:
