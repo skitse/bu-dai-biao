@@ -110,6 +110,12 @@
 - hylarucoder/ai-flavor-remover <https://github.com/hylarucoder/ai-flavor-remover>
 - 本地已装：humanize-chinese、chinese-text-humanizer、humanizer-academic-zh、humanize-academic-writing、academic-writing-refiner、chinese-content-writing-guideline、humanize-kit。其中 academic-writing-refiner 和 humanize-academic-writing 针对英文论文，chinese-content-writing-guideline 针对繁体中文，只借用了个别条目。
 
+## 「把」字句（2026-12 新增）
+
+- Hello-SimpleAI/HC3-Chinese（Guo et al. 2023，人类与 ChatGPT 中文问答对照），经 Hugging Face datasets-server 的镜像 `HYUKI5/Hello-SimpleAI__HC3-Chinese` 抽样 2500 行 <https://huggingface.co/datasets/Hello-SimpleAI/HC3-Chinese>
+- Han, Yang. *Normalization or creation? A corpus-based study of normalization in the Chinese translation of English children's literature*. Humanities and Social Sciences Communications 12, 2025。摘要说译文里「把」字句的比例不低于、甚至显著高于中文原创；只读到摘要，没有核对正文数字 <https://www.nature.com/articles/s41599-025-05379-6>
+- 搜过「AI 把字句」「LLM BA construction」等，没找到统计大模型中文「把」字句的论文、帖子或去 AI 味仓库。本机装过的去 AI 味 skill 和 `evidence/oss-survey-2026-11.md` 列的仓库里，只有 fish-claude 有一行「把字句泛滥」。
+
 ## 后训练与文风研究
 
 - Clark, Martin & Mahowald, *Why is AI-generated language so hard to understand?*, arXiv 2610.29162 <https://arxiv.org/abs/2610.29162>

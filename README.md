@@ -163,6 +163,7 @@ evidence/
   post-training-research.md 口癖和信息压缩从哪来：后训练相关研究
   gpt-6.2-2026-12.md        GPT-6.2 的社区反馈、两篇防御性写作论文、本机数据为什么不能用
   gpt-wish-2026-12.md       gpt-wish 和写代码部分的依据：为什么改用 stop-that-shit、借鉴了谁、没借鉴什么
+  ba-construction-2026-12.md 「把」字句：对话和界面 / 幻灯片文案分开统计，各模型对照人写语料
   rules-audit.md            各家 humanizer 规则逐条判定：哪些删、哪些留
   tools/                    重跑统计的脚本
 triggers/                   候选的一段式修正提示（待测试）
