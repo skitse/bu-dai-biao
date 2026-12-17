@@ -8,6 +8,9 @@
 
 输出每个模型的加权命中密度（每千字），以及每条命中的行号和上下文。
 这是改写辅助工具，不是 AI 检测器：分数高只说明某个模型的口癖多，不说明文本是谁写的。
+
+聊天残留（「以下是为您润色后的」、oaicite 等引用标记、【此处插入…】占位符）单独列在最前面，
+不分模型、不计入密度；引号里的不算（论文可能在引用这类回复）。不管口癖多少，提交前都要删掉。
 """
 import json
 import re
@@ -24,6 +27,19 @@ def load_patterns():
         for p in group:
             p["rx"] = re.compile(p["re"], re.M)
     return data
+
+
+QUOTED = re.compile(r"“[^”]{2,}”|「[^」]{2,}」|\"[^\"]{2,}\"")
+
+
+def find_residue(text, group):
+    quoted = [(m.start(), m.end()) for m in QUOTED.finditer(text)]
+    hits = []
+    for p in group:
+        for m in p["rx"].finditer(text):
+            if not any(a <= m.start() and m.end() <= b for a, b in quoted):
+                hits.append((m.start(), m.end(), p))
+    return sorted(hits, key=lambda h: h[0])
 
 
 def strip_code(text):
@@ -60,6 +76,7 @@ def main(argv):
         return lo + 1
 
     patterns = load_patterns()
+    residue = find_residue(text, patterns.pop("residue", []))
     results = {}
     for model, group in patterns.items():
         hits = []
@@ -70,6 +87,12 @@ def main(argv):
                 score += p["weight"]
         results[model] = (score / n_units * 1000, hits)
 
+    if residue:
+        print(f"== 聊天残留 {len(residue)} 处（提交前必须处理，不计入下面的密度）")
+        for s, e, p in residue:
+            ctx = text[max(0, s - 15):e + 15].replace("\n", " ")
+            print(f"  [{p['id']} {p['label']}] 第{line_of(s)}行 「{text[s:e]}」 {p['hint']}  …{ctx}…")
+        print()
     print(f"汉字数：{n_cjk}  英文词数：{n_en}")
     print("模型        加权密度(每千字)  命中数")
     for model, (dens, hits) in sorted(results.items(), key=lambda x: -x[1][0]):

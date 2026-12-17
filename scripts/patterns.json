@@ -1,5 +1,5 @@
 {
- "_note": "每条：id 对应 references 里的编号；re 是正则；weight 越高越能区分模型（3=强，2=中，1=弱/各家都有）。",
+ "_note": "每条：id 对应 references 里的编号；re 是正则；weight 越高越能区分模型（3=强，2=中，1=弱/各家都有）。residue 组是聊天残留（回复语、引用标记、占位符），不分模型、不计入密度；正则改自 HoneyMeta/ai-check-skills（MIT）。",
  "gpt-codex": [
   {
    "id": "GPT-N",
@@ -458,6 +458,29 @@
    "re": "(?<!—)—(?!—)",
    "weight": 1,
    "hint": "em dash (Opus 5 and earlier)（中文「——」不算）"
+  }
+ ],
+ "residue": [
+  {
+   "id": "R1",
+   "label": "对话回复语",
+   "weight": 0,
+   "re": "以下是(?:为您|为你|我)?(?:修改|润色|改写|扩写|翻译|优化|整理)(?:后|过)的|希望(?:这|以上)[^。！？\\n]{0,12}对(?:您|你)有(?:所)?帮助|作为(?:一个|一名)?(?:AI|人工智能)(?:语言模型|助手)[，,]\\s*我|(?i:\\bHere(?:'s| is) (?:a|the|your) (?:revised|rewritten|polished|improved|updated|edited) (?:version|paragraph|text|draft)\\b|\\bAs an AI (?:language model|assistant)\\b|\\bI hope this helps\\b|\\bCertainly! Here(?:'s| is)\\b)",
+   "hint": "聊天助手的回复语粘进了正文，删掉"
+  },
+  {
+   "id": "R2",
+   "label": "AI 工具引用标记",
+   "weight": 0,
+   "re": "(?i::?contentReference\\[oaicite:\\d+\\](?:\\{index=\\d+\\})?|oaicite|contentReference\\[|\\bturn\\d+(?:search|view|news|file|fetch|image)\\d+\\b|【\\d+(?::\\d+)?†[^】]*】|utm_source=chatgpt\\.com)",
+   "hint": "联网搜索的引用标记或追踪参数，删掉，换成真实文献"
+  },
+  {
+   "id": "R3",
+   "label": "未填写的占位符",
+   "weight": 0,
+   "re": "[\\[【［](?:此处|在此|这里)(?:需要?|应)?(?:插入|补充|填写|添加|引用)[^\\]】］\\n]{0,30}[\\]】］]|[（(](?:此处|在此|这里)(?:需要?|应)?(?:插入|补充|填写|添加|引用)[^)）\\n]{0,30}[)）]|[\\[【（(]待补充[\\]】）)]|(?i:\\[(?:insert|add) [^\\]\\n]{1,40}\\]|\\[citation needed\\])",
+   "hint": "占位符没填，补上真实内容或删掉这句"
   }
  ]
 }

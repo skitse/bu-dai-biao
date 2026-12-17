@@ -1,6 +1,6 @@
 ---
 name: bu-dai-biao
-description: 针对模型的中文 humanizer：按写稿的模型（GPT/Codex、DeepSeek、Claude）路由到对应的口癖清单再改。用户说「去AI味」「说人话」「改得像人写的」「这段一股 GPT/Codex/DeepSeek/Claude 味」「降AIGC」「知网/维普/万方 AIGC 检测」「论文降 AI 率」，或让你检查一段中文是不是 AI 写的、改掉 AI 腔时使用；反过来，用户说「用 GPT/Codex/DeepSeek/Claude 的腔调写」「模仿某个模型说话」「来段 AI 味的」时也用它；你替用户写文章、报告、文档、论文、文案时也按它来。日常对话回复不用它（GPT 对话里的防御腔由 gpt-nodefense 处理）。不用于写代码和命令。
+description: 针对模型的中文 humanizer：按写稿的模型（GPT/Codex、DeepSeek、Claude）路由到对应的口癖清单再改。用户说「去AI味」「说人话」「改得像人写的」「这段一股 GPT/Codex/DeepSeek/Claude 味」「降AIGC」「知网/维普/万方 AIGC 检测」「论文降 AI 率」，或让你检查一段中文是不是 AI 写的、改掉 AI 腔时使用；反过来，用户说「用 GPT/Codex/DeepSeek/Claude 的腔调写」「模仿某个模型说话」「来段 AI 味的」时也用它；你替用户写文章、报告、文档、论文、文案时也按它来。整篇 Word/LaTeX/PDF 论文要出按章节的 AI 率报告、Word 批注或修订稿时，流程交给 ai-check（装了的话），改写仍按本 skill。日常对话回复不用它（GPT 对话里的防御腔由 gpt-nodefense 处理）。不用于写代码和命令。
 ---
 
 # 中文去 AI 味（按模型）
@@ -17,7 +17,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
    - 改别人的稿子：用户说了是哪个模型写的，就读那一份。
    - 都不知道：问用户一句；用户也不知道，就用 `python3 scripts/scan.py 文件.txt` 看哪份清单命中最多，或者几份都扫一遍。
    - 任何情况都加读 `references/shared.md`（各家共有的套话和信息压缩）。
-2. **定场景和读者**。按下表定语体，口语程度跟着语体走。论文、课程报告、基金本子额外读 `references/academic-cnki.md`；照着参考论文学写法、或总结文献时，按其中「模仿与总结的走样」一节做，并用 `scripts/paper_check.py` 检查。
+2. **定场景和读者**。按下表定语体，口语程度跟着语体走。论文、课程报告、基金本子额外读 `references/academic-cnki.md`（整篇文件要报告、批注、修订稿时，按其中「整篇论文文件」一节交给 ai-check；提交前先查聊天残留）；照着参考论文学写法、或总结文献时，按其中「模仿与总结的走样」一节做，并用 `scripts/paper_check.py` 检查。
 
    | 场合 | 语体 | 要做的 |
    |---|---|---|
@@ -38,7 +38,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
    | 各家都有的套话（赋能、值得注意的是、随着……的发展、未来可期） | `references/shared.md` |
    | 英文稿（load-bearing、"It is not X. It is Y."、"worth sitting with"） | `references/claude-en.md` |
 
-4. **扫描**（可选）：`python3 scripts/scan.py 文件.txt` 列出命中的口癖和位置，帮你别漏。没有 Python 就人工对照 reference。
+4. **扫描**（可选）：`python3 scripts/scan.py 文件.txt` 列出命中的口癖和位置，帮你别漏。最前面单列的聊天残留（R1–R3：回复语、oaicite 等引用标记、没填的占位符）不管什么场合都要先处理。没有 Python 就人工对照 reference。扫不出口癖时怎么判断，见 `academic-cnki.md`「扫不出口癖时，看有没有具体信息」。
 5. **改写**：
    - 只改命中的句子，其他照原样留着。
    - 事实、数字、引用、术语、作者的立场原样保留；原文没有的经历、数据和文献一律留空。

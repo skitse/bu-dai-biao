@@ -110,6 +110,12 @@
 - hylarucoder/ai-flavor-remover <https://github.com/hylarucoder/ai-flavor-remover>
 - 本地已装：humanize-chinese、chinese-text-humanizer、humanizer-academic-zh、humanize-academic-writing、academic-writing-refiner、chinese-content-writing-guideline、humanize-kit。其中 academic-writing-refiner 和 humanize-academic-writing 针对英文论文，chinese-content-writing-guideline 针对繁体中文，只借用了个别条目。
 
+## 论文 AI 率自查流程（2026-12 新增）
+
+访问日期 2026-12-18。
+
+- HoneyMeta/ai-check-skills，v0.8.0（46a9c64），MIT <https://github.com/HoneyMeta/ai-check-skills>。整篇 DOCX/LaTeX/PDF 的切块、报告、Word 批注和修订稿交给它，不搬进本仓库。借用：聊天残留正则（`patterns.json` 的 residue 组 R1–R3，原样改写为 JSON）；`contextNotes` 的五类文体豁免和「信号少不等于人写」，改写成 `academic-cnki.md` 的两节。
+
 ## 「把」字句（2026-12 新增）
 
 - Hello-SimpleAI/HC3-Chinese（Guo et al. 2023，人类与 ChatGPT 中文问答对照），经 Hugging Face datasets-server 的镜像 `HYUKI5/Hello-SimpleAI__HC3-Chinese` 抽样 2500 行 <https://huggingface.co/datasets/Hello-SimpleAI/HC3-Chinese>

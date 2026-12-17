@@ -148,11 +148,11 @@ references/
   claude.md                 Claude 中文
   claude-en.md              Claude 英文，写英文论文时用
   shared.md                 各家都有的套话
-  academic-cnki.md          论文：知网、维普、万方
+  academic-cnki.md          论文：知网、维普、万方；聊天残留、文体豁免，整篇文件交给 ai-check
   detectors.md              Turnitin、Pangram、知网等检测器公开过哪些信息
   watermark.md              Claude 文本水印的原理和相关研究
 scripts/
-  scan.py                   按模型扫描口癖，输出命中位置
+  scan.py                   按模型扫描口癖，输出命中位置；聊天残留（回复语、引用标记、占位符）单列在最前
   mimic.py                  反着用：把一句话包装成某个模型的腔调
   paper_check.py            论文段落：逐句信息密度分析；AI 改写或总结前后的保真检查
   patterns.json             扫描用的正则，编号对应 references
