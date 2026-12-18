@@ -194,7 +194,7 @@ python3 scripts/install_gpt_nodefense.py --remove    # 撤销
 
 1. 在 `~/.codex/AGENTS.md` 写入总原则「自信」、说话和做事的对照表，以及 9 条规则（6 条管说话，3 条管写代码、许愿式请求和部署），并要求每个对话第一次回复前先读核心层 `references/gpt-codex.md`（路径指向 CC Switch 装的那份，仓库更新后跟着更新）。Codex 跑的都是 GPT，所以每次对话都生效。
 2. 在 `~/.claude/CLAUDE.md` 写入同一组规则，附带条件「只在你是 GPT 系列模型时生效」，覆盖用 CC Switch 让 Claude Code 调 GPT 的情况。
-3. 把 `gpt-nodefense`、`gpt-wish` 软链接到 `~/.codex/skills` 和 `~/.claude/skills`，完整规则和例子在里面。写代码的规则用 stop-that-shit，另行安装（见下一节）。
+3. 把 `gpt-nodefense`、`gpt-wish` 软链接到 `~/.codex/skills` 和 `~/.claude/skills`，完整规则和例子在里面。`gpt-wish` 第二节引用的 `beyond-the-example` 在 [skitse/skills](https://github.com/skitse/skills)，一起装上。写代码的规则用 stop-that-shit，另行安装（见下一节）。
 
 GPT 的清单分两层。核心层把所有口癖归成七类（否定句堆叠、防御与绝对、不像中文的词、播报与推进、废话与篇幅、排版、情感模板），每类有细分句式表和例子，GPT 写稿、改 GPT 的稿子、GPT 日常回复都必读；扩展层按同样七类放全部例子和完整出处，按需读。光有几条常驻规则不够：只给一句禁止指令，模型会把该留的风险删掉，或者补上编出来的内容（本仓库第一轮评测；arXiv 2610.36717 测到无依据的事实从 2 处涨到 51 处），所以要连例子一起读。
 
@@ -222,7 +222,7 @@ GPT 不光说话防御，做事也防御：加一堆吞异常和兜底，把小�
 
 ### GPT 许愿也能实现（gpt-wish）
 
-用户只给一个想法时，GPT 常常不肯发挥：给骨架、给模板味的成品，或者先问一串问题。原因有两层：没有方向时模型从训练数据里最常见、最安全的中间取样（Anthropic 称为分布收敛），偏好数据又偏爱最典型的答案（Verbalized Sampling）。`gpt-wish` 的做法：先想清楚用户为什么要、要多大（自己用一次的小工具顺手就停，代码怎么写仍按 stop-that-shit）；用户举的例子当成方向上的一个点，往上抽一层再横向想，不照着例子做；按合理假设先做，真卡住才问；从「最在意料之中」到「最出人意料」列几个方向，跳过最典型的；用一句话定下正面的方向，避免清单只当过滤器；心里立一把「世界一流」的尺子对照着改；交付完整的成品，最后写假设和另外两个方向。
+用户只给一个想法时，GPT 常常不肯发挥：给骨架、给模板味的成品，或者先问一串问题。原因有两层：没有方向时模型从训练数据里最常见、最安全的中间取样（Anthropic 称为分布收敛），偏好数据又偏爱最典型的答案（Verbalized Sampling）。`gpt-wish` 的做法：先想清楚用户为什么要、要多大（自己用一次的小工具顺手就停，代码怎么写仍按 stop-that-shit）；用户举的例子当成方向上的一个点，不照着例子做（怎么往上抽见 skitse/skills 的 `beyond-the-example`）；按合理假设先做，真卡住才问；从「最在意料之中」到「最出人意料」列几个方向，跳过最典型的；用一句话定下正面的方向，避免清单只当过滤器；心里立一把「世界一流」的尺子对照着改；交付完整的成品，最后写假设和另外两个方向。
 
 借鉴了 Anthropic 的 `frontend-design` 和相关文章、OpenAI 的 GPT-5 和 Codex 提示指南、Verbalized Sampling。也有不收的：karpathy-skills 的「不确定就问」「先写复现测试」是针对 Claude 写的，放到本来就问得多、测得多的 GPT 上方向正好反了。还没有在本仓库测过效果。详见 `evidence/gpt-wish-2026-12.md`。
 
