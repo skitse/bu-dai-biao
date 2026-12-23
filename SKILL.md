@@ -1,6 +1,6 @@
 ---
 name: bu-dai-biao
-description: 针对模型的中文 humanizer：按写稿的模型（GPT/Codex、DeepSeek、Claude）路由到对应的口癖清单再改。用户说「去AI味」「说人话」「改得像人写的」「这段一股 GPT/Codex/DeepSeek/Claude 味」「降AIGC」「知网/维普/万方 AIGC 检测」「论文降 AI 率」，或让你检查一段中文是不是 AI 写的、改掉 AI 腔时使用；反过来，用户说「用 GPT/Codex/DeepSeek/Claude 的腔调写」「模仿某个模型说话」「来段 AI 味的」时也用它；你替用户写文章、报告、文档、论文、文案时也按它来。写或改 PPT 页标题、网页大标题和强调句、视频里打在画面上的重点句时也用（这些地方常在读者只想知道事情时写成命令或口号）。整篇 Word/LaTeX/PDF 论文要出按章节的 AI 率报告、Word 批注或修订稿时，流程交给 ai-check（装了的话），改写仍按本 skill。日常对话回复不用它（GPT 对话里的防御腔由 gpt-nodefense 处理）。不用于写代码和命令。
+description: 针对模型的中文 humanizer：按写稿的模型（GPT/Codex、DeepSeek、Claude）路由到对应的口癖清单再改。用户说「去AI味」「说人话」「改得像人写的」「这段一股 GPT/Codex/DeepSeek/Claude 味」「鱼八股」「鱼味」「降AIGC」「知网/维普/万方 AIGC 检测」「论文降 AI 率」，或让你检查一段中文是不是 AI 写的、改掉 AI 腔时使用；反过来，用户说「用 GPT/Codex/DeepSeek/Claude 的腔调写」「模仿某个模型说话」「来段 AI 味的」时也用它；你替用户写文章、报告、文档、论文、文案时也按它来。写或改 PPT 页标题、网页大标题和强调句、视频里打在画面上的重点句时也用（这些地方常在读者只想知道事情时写成命令或口号）。整篇 Word/LaTeX/PDF 论文要出按章节的 AI 率报告、Word 批注或修订稿时，流程交给 ai-check（装了的话），改写仍按本 skill。日常对话回复不用它（GPT 对话里的防御腔由 gpt-nodefense 处理）。不用于写代码和命令。
 ---
 
 # 中文去 AI 味（按模型）
@@ -34,7 +34,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
    | 特征 | 读 |
    |---|---|
    | 「不代表」「不能证明」「尚未」「未运行」「本轮」「收据」「口径」「我会先」「说得太绝对」、一段里三四句否定（不是/不用/不代表/别）、满篇分号 | `references/gpt-codex.md`（必读）+ 按需 `gpt-codex-more.md` |
-   | 「不是……而是……」密集、意象堆砌（量子、熵、拓扑、齿轮）、精确到小数的描写、「这就够了」 | `references/deepseek.md` |
+   | 问答稿里整句加粗的判词、「一句话总结」、斜杠和箭头代替句子；聊天里「这条我认」「我记下了」「比刚才稳」（鱼八股）；小说里「不是……而是……」拆成短句、「这就够了」；旧稿里的量子、熵、拓扑 | `references/deepseek.md`（按稿子类型读对应的节） |
    | 写稿时的「不是 A，是 B」对比反转、矫饰比喻、正文里的「其实」「真的」 | `references/claude.md`（只管写作） |
    | 各家都有的套话（赋能、值得注意的是、随着……的发展、未来可期） | `references/shared.md` |
    | 英文稿（load-bearing、"It is not X. It is Y."、"worth sitting with"） | `references/claude-en.md` |
@@ -60,7 +60,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
 用户要一段某个模型味的文字（段子、对照样本、测试检测器）时：
 
 1. 读那个模型的 reference，挑「先看一眼」表和各节「原：」里的句式。
-2. 把用户要表达的内容埋进这些句式里；密度照数据表来，GPT 一段三四句否定，Claude 是「不是 A，是 B」加粗和「其实」。
+2. 把用户要表达的内容埋进这些句式里；密度照数据表来，GPT 一段三四句否定，Claude 是「不是 A，是 B」加粗和「其实」，DeepSeek 聊天用鱼八股、写稿用讲义体，别混在一篇里。
 3. 用 `python3 scripts/scan.py` 扫一遍，最高分应当是目标模型；不是的话，补那个模型强权重（weight 3）的句式。
 4. 只要短的、或者要离线生成，用 `python3 scripts/mimic.py <gpt|codex|deepseek|claude|all> "一句话" --topic 话题`。
 

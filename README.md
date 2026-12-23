@@ -45,6 +45,14 @@
 
 逐条判定见 `evidence/rules-audit.md`（通用规则和这份「去防御」规则）和 `evidence/academic-audit-2026-11.md`（12 个学术 humanizer）。
 
+## 传得最多的口癖，不一定是写稿时的口癖
+
+2026 年秋天起，网友把 DeepSeek 的腔调叫「鱼八股」，好几个插件专门拦「这条我认」「我记下了」「比刚才稳」。我们统计了 V4.1 Flash 1214 的 607 篇中文原始输出，这类句式一次没出现。这批题目是问答和写作，它在这里的毛病是另一套：170 篇问答里，单轮的 43%、多轮的 79% 有整句加粗的判词，单轮的 45%、多轮的 54% 用斜杠代替「和」「或」。
+
+拿网上的热门词表去改一篇 DeepSeek 写的报告，多半扫不出什么，真正该改的还在原处。所以清单除了分模型，还要分场合。
+
+这个结论只到问答和写作为止：鱼八股在闲聊和人设对话里有多常见，我们没有找到能统计的原始语料。数据和局限见 `evidence/deepseek-v4.1-2026-12.md`。
+
 ## 我们怎么取舍
 
 素材来自 55 个以上的 humanizer 项目：本地装过的 8 个去 AI 味 skill，加上 GitHub 上细读过的 47 个（另有约 65 个浅克隆下来做规则扫描）。每条规则我们都拿三样东西去核对：本机约 63 万字的 GPT-6.x 和 Claude 语料、8 个模型的同题英文语料（slop-score），以及相关论文和厂商文档。对得上的收下，对不上的剔除或降级，理由都写在条目里。
@@ -91,7 +99,7 @@
 
 GPT-6.1 的文字满是防御：「这不代表……」「尚未验证」「我前面说得太绝对」，外加「收据」「验收」「本轮」「口径」这些自造名词。它聊天时 39% 的句子带否定词。
 
-DeepSeek V4 爱造金句：「她笑了。不是温暖的笑。而是幸福的笑。」「这就够了。」评论区机器人张口就是「这条我收下了——」。
+DeepSeek 看场合。V4 写小说爱造金句：「她笑了。不是温暖的笑。而是幸福的笑。」「这就够了。」V4.1 聊天是「鱼八股」：「这条我认。」「我记下了。」「比刚才稳。」写问答时又是一份讲义，整句加粗，末尾再来个「一句话总结」。
 
 Claude 写稿时爱用对比反转（「这不是技术问题，是沟通问题」）和矫饰比喻（「这个参数值得拧一拧」「这一点很承重」）。它在 Claude Code 对话里的「你说得对」「一句话：」「需要我帮你做什么吗」是正常的工作交流，不在处理范围。
 
@@ -146,7 +154,7 @@ gpt-wish/SKILL.md           GPT / Codex 许愿式请求：补全用户的想法�
 references/
   gpt-codex.md              GPT / Codex 核心层（必读）：七类口癖，每类有细分句式表和例子，含 GPT-6.2
   gpt-codex-more.md         GPT / Codex 扩展层（按需）：按同样七类放全部例子、完整出处、版本数据表
-  deepseek.md               DeepSeek V4 长文、评论区短句模板、R1 / V3 华丽文风
+  deepseek.md               DeepSeek 按场合分：V4.1 问答讲义体、聊天鱼八股、评论区短句、V4 小说、R1 / V3 华丽文风
   claude.md                 Claude 中文
   claude-en.md              Claude 英文，写英文论文时用
   shared.md                 各家都有的套话
@@ -275,7 +283,7 @@ python3 scripts/mimic.py all "早点睡" --topic 熬夜
 
 ## 证据来源
 
-公开资料包括 linux.do 口癖帖、molang163 公开的 GPT-6.1-Sol 原版回答、DeepSeek V4 用户反馈汇总、bili-ai-killer 的 DeepSeek 句式规则、slop-score 的同题语料、Anthropic 公开的系统提示词、Arize 对 Claude Opus 5 / 5.5 的人工标注、HC3 与 CCL 等中文 AI 文本研究。
+公开资料包括 linux.do 口癖帖、molang163 公开的 GPT-6.1-Sol 原版回答、DeepSeek V4 用户反馈汇总、DeepSeek-V4.1-Flash-1214 的 607 篇中文原始输出、社区的「鱼八股」词表、bili-ai-killer 的 DeepSeek 句式规则、slop-score 的同题语料、Anthropic 公开的系统提示词、Arize 对 Claude Opus 5 / 5.5 的人工标注、HC3 与 CCL 等中文 AI 文本研究。
 
 本机语料是作者自己的 Codex（GPT-6-Luna、6-Astra、6.1-Terra、6.1-Sol）和 Claude（Opus / Sonnet / Haiku 5.5）会话，约 63 万汉字，只统计模型写给用户的中文。原文留在本机，仓库里只放汇总数字和脚本。
 

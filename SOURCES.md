@@ -27,6 +27,23 @@
 - linux.do「deepseek 怎么越来越奇怪了」<https://linux.do/t/topic/2895151>
 - PlagiarismToday, *Em Dashes, Hyphens and Spotting AI Writing*, 2025-06-26 <https://www.plagiarismtoday.com/2025/06/26/em-dashes-hyphens-and-spotting-ai-writing/>
 
+V4.1 部分（2026-12-24 新增，复查：2027-03-24，或 DeepSeek 出新模型时）。取舍见 `evidence/deepseek-v4.1-2026-12.md`。
+
+- brandonmusic/DeepSeek-V4.1-Flash-1214-OnPolicy-T1-Rollouts（混合许可，只存统计数字）<https://huggingface.co/datasets/brandonmusic/DeepSeek-V4.1-Flash-1214-OnPolicy-T1-Rollouts>
+- flydream42/deepseek-clean-prompt（MIT，875b36a）<https://github.com/flydream42/deepseek-clean-prompt>
+- ericenyan/dsh-yubagu（MIT，b70e881）<https://github.com/ericenyan/dsh-yubagu>
+- Zawyx/dsh-style-switch（MIT，2450a7b）<https://github.com/Zawyx/dsh-style-switch>
+- changjiang91/dsh-plain-talk-cj（0382f50）<https://github.com/changjiang91/dsh-plain-talk-cj>
+- Nozzi2455/fishtalk（MIT，bb621c3）<https://github.com/Nozzi2455/fishtalk>
+- HaireXe-d/HaireXe-dsh-bili-whale（MIT，db43586）<https://github.com/HaireXe-d/HaireXe-dsh-bili-whale>
+- shi-YangYang/remove-ai-feel（MIT，9da195e），借用其中的 C-ReD 人类回答做对照 <https://github.com/shi-YangYang/remove-ai-feel>
+- VideoAIGuard/plugin（GPL-2.0，只学思路）<https://github.com/VideoAIGuard/plugin>
+- 梗 Wiki「鱼八股」，2026-11-22 <https://cnmeme.wiki/entry/%E9%B1%BC%E5%85%AB%E8%82%A1>
+- 什么值得买「DeepSeek 免费版更新 V4.1 Flash：干活更猛，聊天变冷」，12-21 <https://post.smzdm.com/p/a3mrwge5/>
+- SinarPandora/Jam issue 136（回复三拍）<https://github.com/SinarPandora/Jam/issues/136>
+- linux.do「deepseek-v4.1-flash-1017 说人话嘛？」<https://linux.do/t/topic/3059023>、V2EX「DeepSeek V4.1 Flash 也开始不说人话了」<https://www.v2ex.com/t/1241496>（都没打开原帖，引自搜索摘要）
+- Wu et al., *Verbal tics in frontier language models*, arXiv 2604.19139v5 <https://arxiv.org/abs/2604.19139>
+
 ## Claude
 
 - Anthropic 系统提示词发布记录（Opus 4、Sonnet 4.6、Opus 4.8、Sonnet 5.5、Haiku 5.5）<https://platform.claude.com/docs/en/release-notes/system-prompts>
