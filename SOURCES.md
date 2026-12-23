@@ -173,3 +173,7 @@ V4.1 部分（2026-12-24 新增，复查：2027-03-24，或 DeepSeek 出新模�
 - 澎湃三平台同文实测 2026-11-19 <https://www.thepaper.cn/newsDetail_forward_34503761>
 
 不采信：宣称高一致率、没有测试集的检测或降重服务仓库和软文。
+
+## 写代码规则（gpt-nodefense「写代码和做事」）
+
+- lennney/stop-that-shit，经 skitse/stop-that-shit 33962b5（MIT，Copyright (c) 2026 Stop That Shit contributors），2026-12-24 <https://github.com/lennney/stop-that-shit>。Stop Ladder 压缩改写；取舍见 `evidence/gpt-wish-2026-12.md`。

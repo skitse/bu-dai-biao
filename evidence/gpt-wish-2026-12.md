@@ -2,7 +2,13 @@
 
 `gpt-wish` 和写代码那部分的出处、借鉴了谁、没借鉴什么。这一轮没有跑评测（作者决定先借鉴现成项目），所以下面的规则都还没有在本仓库测过效果。
 
-## 决定：写代码的部分用 stop-that-shit，不自己重写
+## 更新（2026-12-24）：写代码的部分并进本仓库
+
+作者不用 stop-that-shit 插件，已卸载。Stop Ladder 和 fork 里的做法压成 `gpt-nodefense` 的「写代码和做事」一节；下面是当时的决定，留作记录。
+
+来源：lennney/stop-that-shit，经 skitse/stop-that-shit `33962b5`（MIT）。没收：Guard hook、任务模式指令、文件锁和子代理配额（插件自己的机制）；GPT 的问题报告和 OpenAI 指南原话（本文下面已记出处）。没做评测。
+
+## 决定（2026-12-04，已被上面替换）：写代码的部分用 stop-that-shit，不自己重写
 
 先写过一版自己的 `gpt-nooverdo`（防御式代码 11 种、过度测试 9 种、范围、部署）。后来发现 [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit)（MIT，2026-12-03 发布 0.2.6）已经覆盖了大部分，而且更细：按效果判断防御，保留有效的保护、修掉掩盖失败的防御；作用不明的既有保护先查再删；证据仍有效就复用，不重跑；已给的授权不再要；有 review / change 等任务模式和可选的 Hook，支持 Codex、Claude Code、Hermes、DeepSeek Harness。它的效果证据只有维护者的个人观察，没有对照实验，这点它自己写明了。
 
