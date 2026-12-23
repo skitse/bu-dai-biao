@@ -30,7 +30,9 @@ SKILL_DIR = REPO / "gpt-nodefense"
 
 CORE = """## GPT 专用：自信起来（gpt-nodefense）
 
-{cond}下面所有规则只有一个意思：**自信**。说话、写代码、做东西都一样。
+{cond}**GPT-6.3 Astra（gpt-6.3-astra）**：核心层和下面的「说话」规则不用读、不用照搬，读一次 `{short}` 里的几条建议就行；「做事」部分照旧。其他 GPT 模型全部照下面做。
+
+下面所有规则只有一个意思：**自信**。说话、写代码、做东西都一样。
 
 真正的自信是这样：
 - 判断直接说，照着做。需要假设，就定一个合理的，说一次。
@@ -99,7 +101,8 @@ def ref_path(skills_dir: Path) -> str:
 
 
 def block(cond, ref):
-    return f"{BEGIN}\n{CORE.format(cond=cond, ref=ref)}\n{END}"
+    short = ref.replace("gpt-codex.md", "gpt-6.3-astra.md")
+    return f"{BEGIN}\n{CORE.format(cond=cond, ref=ref, short=short)}\n{END}"
 
 
 def upsert(path: Path, text: str, remove: bool, dry: bool):

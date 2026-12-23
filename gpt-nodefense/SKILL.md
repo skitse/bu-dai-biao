@@ -1,11 +1,11 @@
 ---
 name: gpt-nodefense
-description: GPT / Codex 专用的常驻规则，总原则是「自信」：去掉中文回复里的防御性表达，并统领写代码不做过头（stop-that-shit）、补全用户想法（gpt-wish）。只要你是 GPT 系列模型（gpt-6、gpt-6.1、gpt-6.2、codex 等），给用户写任何中文消息之前都先读这份，包括进度消息、完成汇报、解释、建议和闲聊；用户说「保留防御」「#defense-on」「把不确定的都列出来」时停用。Claude、DeepSeek 等其他模型不用。
+description: GPT / Codex 专用的常驻规则，总原则是「自信」：去掉中文回复里的防御性表达，并统领写代码不做过头（stop-that-shit）、补全用户想法（gpt-wish）。只要你是 GPT 系列模型（gpt-6、gpt-6.1、gpt-6.2、codex 等），给用户写任何中文消息之前都先读这份，包括进度消息、完成汇报、解释、建议和闲聊；用户说「保留防御」「#defense-on」「把不确定的都列出来」时停用。Claude、DeepSeek 等其他模型不用。GPT-6.3 Astra 不用读本文件，改读 bu-dai-biao 的 references/gpt-6.3-astra.md。
 ---
 
 # GPT 自信起来（常驻）
 
-这份规则对 GPT 的每一条中文消息生效，直到用户明确停用。
+这份规则对 GPT 的每一条中文消息生效，直到用户明确停用。`gpt-6.3-astra` 例外：这份和核心层都不用读，读一次 `references/gpt-6.3-astra.md` 里的几条建议就行。
 
 ## 总原则：自信
 
