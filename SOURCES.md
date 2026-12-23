@@ -116,6 +116,9 @@
 
 - HoneyMeta/ai-check-skills，v0.8.0（46a9c64），MIT <https://github.com/HoneyMeta/ai-check-skills>。整篇 DOCX/LaTeX/PDF 的切块、报告、Word 批注和修订稿交给它，不搬进本仓库。借用：聊天残留正则（`patterns.json` 的 residue 组 R1–R3，原样改写为 JSON）；`contextNotes` 的五类文体豁免和「信号少不等于人写」，改写成 `academic-cnki.md` 的两节。
 
+- mengxizhuo/fuckAIGC，V1.0（6d169fe），MIT，2026-12-23 读 <https://github.com/mengxizhuo/fuckAIGC>。只借思路，取舍见 `evidence/academic-audit-2026-11.md` 的补审。`paper_check.py` 的 POLISH 词表从它的「优雅润色词」清单里挑了一部分。
+- 86maid/fuck-aigc，2026-12-23 只看了提示词前半，没写许可证，只用来对照 <https://github.com/86maid/fuck-aigc>
+
 ## 「把」字句（2026-12 新增）
 
 - Hello-SimpleAI/HC3-Chinese（Guo et al. 2023，人类与 ChatGPT 中文问答对照），经 Hugging Face datasets-server 的镜像 `HYUKI5/Hello-SimpleAI__HC3-Chinese` 抽样 2500 行 <https://huggingface.co/datasets/Hello-SimpleAI/HC3-Chinese>

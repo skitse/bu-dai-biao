@@ -43,7 +43,7 @@
 
 还有一个讽刺的现象：很多去 AI 味的 skill，自己就写得像 GPT。网上流传的一份「去防御」规则，全文 28 个「禁止」、18 个「禁用」，连「但」「其实」「重」「冷」都禁，犯错时却要求「深刻道歉，篇幅足够、诚意足够、情绪反馈充足」；某个降 AIGC 的 skill 写着「知网 3.0 准确率 98.6%」，出处是一份没有作者的报告；两个学术 skill 有一半的行完全相同，都说自己做过同一组降 AI 率实验。拿否定句写反否定的规则，拿编出来的数字教人别编，效果可想而知。
 
-逐条判定见 `evidence/rules-audit.md`（通用规则和这份「去防御」规则）和 `evidence/academic-audit-2026-11.md`（11 个学术 humanizer）。
+逐条判定见 `evidence/rules-audit.md`（通用规则和这份「去防御」规则）和 `evidence/academic-audit-2026-11.md`（12 个学术 humanizer）。
 
 ## 我们怎么取舍
 
@@ -60,6 +60,7 @@
 | 一段式修正提示的写法 | Anthropic、OpenAI 官方指南 | 厂商针对自家模型写的，直接采用 |
 | 结论强度跟着证据走；合理限定语保留一个；压缩的表达要展开；主语和动词要搭配；连接词别删过头 | matsuikentaro1/humanizer_academic、AIScientists-Dev/academic-humanizer | 前者的作者发表过 PubMed 用词研究；这几条分别和 Peters & Chin-Yee 2025（结论被说大）、Clark 等 2026（信息压缩）的结论一致 |
 | 把「AI 味」拆成论文质量问题，先建「结论—证据」对照表 | YouCun-Official/paper_llm_style_review | 和「可核对」trigger 的依据（Prover-Verifier Games）一致 |
+| 贴着原句改；改完查自己换进去的文雅词；文字归纳表、图表说明、过渡句别漏；换说法别换掉对象 | mengxizhuo/fuckAIGC | 第一条和 Padmakumar & He 2024 方向一致，其余来自作者改稿的经验。第二条和局限说法的检查写进了 `paper_check.py compare` |
 | 不重新定义用户的问题；不把用户当成需要纠正的人 | 网上流传的 no-defensive-writing-cn | 和 molang163 整理的 GPT-6.1 原话一致，已并入 `gpt-nodefense` 第 6 条 |
 
 剔除或降级的，和理由：
@@ -78,6 +79,7 @@
 | 繁体和台湾用语规范、「您」改「你」 | chinese-content-writing-guideline | 剔除 | 作者个人的写作规范，和 AI 味无关 |
 | 「禁止任何限定和免责」「深刻道歉」、禁用「但」「其实」和一批单字 | 网上流传的 no-defensive-writing-cn | 剔除 | 两轮评测显示一刀切会删掉该说的风险；禁词写进提示词会反向提示；「深刻道歉」是新的表演 |
 | 配额（高频词每段 ≤2 个、成语每千字 2–3 处、段落 3 句和 7 句交替）、同义词替换表 | 多个中文学术 skill | 剔除 | 没有来源；检测器学的是整体写法；替换会破坏术语一致性 |
+| 按配额塞「所……的」「以及」「进行……工作」，把论文改成老教材腔 | mengxizhuo/fuckAIGC | 剔除 | 为检测器设计，句子更绕；它自己的示范把一句讲局限的话改成了肯定；「降到 0%」没有检测报告可查 |
 | 「知网 3.0 准确率 98.6%」一类精确数字 | xiaofenggan01/aigc-reduce | 剔除 | 唯一出处是一份没有作者和链接的报告 |
 | 「补上局限和不确定」「加入具体细节」 | 多个中文 humanizer | 剔除 | 原文没有就是编造 |
 

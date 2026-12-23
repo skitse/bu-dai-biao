@@ -8,7 +8,8 @@
 
     python3 scripts/paper_check.py compare 原文.txt 改写.txt
         比较 AI 改写或总结前后：数字和引用有没有丢、有没有新出现的数字（可能是编造），
-        限定语有没有被删（可能→证明），结论范围有没有被放大（本样本→普遍）。
+        限定语有没有被删（可能→证明），结论范围有没有被放大（本样本→普遍），
+        讲局限的话有没有变少，有没有换进原文没有的文雅套话。
 
 依据见 references/academic-cnki.md「模仿与总结的走样」一节：
 Peters & Chin-Yee 2025（LLM 总结科研论文时把结论说得比原文更宽）、
@@ -37,6 +38,13 @@ OVERCLAIM = ["证明了", "证实了", "揭示了", "充分说明", "表明了.{
 # 限定语（原文有、改写里没了，就要警惕）
 HEDGE = ["可能", "或许", "也许", "在一定程度上", "初步", "倾向于", "提示", "推测", "似乎", "有待", "尚需",
          "本研究中", "本样本", "在本研究条件下", "在.{1,10}条件下", "部分"]
+# 讲局限、讲做不到的说法。改写后变少，可能把提醒改成了肯定
+LIMIT = ["边界", "局限", "有限", "限制", "难以", "无法", "不能", "不足", "不够", "不充分", "尚未", "仍未", "尚不",
+         "还不", "未能", "缺乏", "没有", "仅", "只"]
+# 润色时容易换进来的文雅套话。单看没错，只报原文没有、改写新加的（部分选自 mengxizhuo/fuckAIGC，MIT）
+POLISH = ["仍显不足", "尚不充分", "零星", "未能全面", "存在一定(?:差异|限度|差距)", "侧重于", "所蕴含", "尚难以", "充分再现",
+          "贴合.{0,6}需求", "在较大程度上", "在一定意义上", "有效扩大", "提升空间", "更体现在", "不单在于", "本质上",
+          "达到了预期", "调查结果显示", "灵活安排", "提供(?:了)?(?:有力)?保障", "彰显", "凸显"]
 # 句子功能的粗略线索（参考 Swales 语步）
 MOVES = {
     "背景": ["随着", "近年来", "已有研究", "研究表明", "广泛应用", "受到关注", "是.{1,10}的重要"],
@@ -60,6 +68,19 @@ def find_all(pats, s):
     for p in pats:
         out += re.findall(p, s)
     return [x if isinstance(x, str) else x[0] for x in out]
+
+
+def han(t):
+    return len(re.findall(r"[一-鿿]", t))
+
+
+def added(pats, src, new):
+    """改写里比原文多出来的说法。"""
+    out = []
+    for p in pats:
+        if len(re.findall(p, new)) > len(re.findall(p, src)):
+            out += sorted({m.group(0) for m in re.finditer(p, new)})
+    return out
 
 
 def specifics(s):
@@ -140,7 +161,19 @@ def compare(src_path, new_path):
     print(f"丢失的引用：{lost_cites or '无'}")
     print(f"限定语：原文 {len(hedges_src)} 处（{'、'.join(hedges_src) or '无'}），改写后 {len(hedges_new)} 处（{'、'.join(hedges_new) or '无'}）")
     print(f"强断言：原文 {len(over_src)} 处（{'、'.join(over_src) or '无'}），改写后 {len(over_new)} 处（{'、'.join(over_new) or '无'}）")
+    limits_src, limits_new = find_all(LIMIT, src), find_all(LIMIT, new)
+    polish = added(POLISH, src, new)
+    quotes = new.count('"') - src.count('"')
+    print(f"讲局限的说法：原文 {len(limits_src)} 处（{'、'.join(limits_src) or '无'}），改写后 {len(limits_new)} 处（{'、'.join(limits_new) or '无'}）")
+    print(f"改写新加的文雅套话：{'、'.join(polish) or '无'}")
+    print(f"汉字数：{han(src)} → {han(new)}（{(han(new) - han(src)) / max(1, han(src)):+.0%}）")
     warn = []
+    if len(limits_new) < len(limits_src):
+        warn.append("讲局限的说法变少：逐句核对，别把提醒改成肯定")
+    if polish:
+        warn.append("换进了原文没有的套话：换成具体事实，或用回原文的说法")
+    if quotes > 0:
+        warn.append(f"多出 {quotes} 个英文直引号")
     if len(hedges_new) < len(hedges_src):
         warn.append("限定语变少：结论可能被说得比原文更确定")
     if len(over_new) > len(over_src):
