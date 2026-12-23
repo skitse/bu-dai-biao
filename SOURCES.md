@@ -134,7 +134,9 @@ V4.1 部分（2026-12-24 新增，复查：2027-03-24，或 DeepSeek 出新模�
 - HoneyMeta/ai-check-skills，v0.8.0（46a9c64），MIT <https://github.com/HoneyMeta/ai-check-skills>。整篇 DOCX/LaTeX/PDF 的切块、报告、Word 批注和修订稿交给它，不搬进本仓库。借用：聊天残留正则（`patterns.json` 的 residue 组 R1–R3，原样改写为 JSON）；`contextNotes` 的五类文体豁免和「信号少不等于人写」，改写成 `academic-cnki.md` 的两节。
 
 - mengxizhuo/fuckAIGC，V1.0（6d169fe），MIT，2026-12-23 读 <https://github.com/mengxizhuo/fuckAIGC>。只借思路，取舍见 `evidence/academic-audit-2026-11.md` 的补审。`paper_check.py` 的 POLISH 词表从它的「优雅润色词」清单里挑了一部分。
-- 86maid/fuck-aigc，2026-12-23 只看了提示词前半，没写许可证，只用来对照 <https://github.com/86maid/fuck-aigc>
+- 86maid/fuck-aigc（4a7023a，没写许可证），2026-12-24 读完全部提示词和网页。只取「有的提示词让模型编经历和数据」这条提醒 <https://github.com/86maid/fuck-aigc>
+- qingshanliuci/cnki-aigc---skill（8d69669，MIT），2026-12-24 复读，没有新增做法 <https://github.com/qingshanliuci/cnki-aigc---skill>
+- CaoYongshengcys/thesis-ai-detection（64f6ea3，SKILL.md 标 CC-BY-4.0），2026-12-24 读全部文档和脚本。只引它抄录的一篇论文各章节知网结果，代码没收 <https://github.com/CaoYongshengcys/thesis-ai-detection>
 
 ## 「把」字句（2026-12 新增）
 
@@ -154,3 +156,20 @@ V4.1 部分（2026-12-24 新增，复查：2027-03-24，或 DeepSeek 出新模�
 - OpenAI, *Using GPT-6* <https://developers.openai.com/api/docs/guides/latest-model>
 - Anthropic, *Prompting Claude Fable 5.1* <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1>
 - Telegraph Test <https://fiveminutesforward.com/post/2026-10-04-telegraph-test/>
+
+## Gemini、GLM、Kimi、千问（2026-12-24，复查：2027-02-24）
+
+语料、许可和局限见 `evidence/other-models-2026-12.md`。
+
+## 中文检测器（2026-12-24 补查，复查：2027-03-24）
+
+- 同方知网专利 CN117151074B <https://patents.google.com/patent/CN117151074B/zh>
+- yourzxb/cnki-aigc-reducer（e36c844，MIT）<https://github.com/yourzxb/cnki-aigc-reducer>
+- OYangXiao/wanfang-aigc-skill（4922e2c，没写许可证，只引结果）<https://github.com/OYangXiao/wanfang-aigc-skill>
+- kaikee-snow-star/zhuque-deai-zh（01c0e57，MIT）<https://github.com/kaikee-snow-star/zhuque-deai-zh>
+- okfacai520/zhique-humanize（c18d463，MIT）<https://github.com/okfacai520/zhique-humanize>
+- hanyyyou/zhuque-microscope（6d24a05，MIT）<https://github.com/hanyyyou/zhuque-microscope>
+- yehuzhucha/paperpass-aigc-playbook（d066f39，MIT）<https://github.com/yehuzhucha/paperpass-aigc-playbook>
+- 澎湃三平台同文实测 2026-11-19 <https://www.thepaper.cn/newsDetail_forward_34503761>
+
+不采信：宣称高一致率、没有测试集的检测或降重服务仓库和软文。

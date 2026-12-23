@@ -155,6 +155,8 @@ references/
   gpt-codex.md              GPT / Codex 核心层（必读）：七类口癖，每类有细分句式表和例子，含 GPT-6.2
   gpt-codex-more.md         GPT / Codex 扩展层（按需）：按同样七类放全部例子、完整出处、版本数据表
   deepseek.md               DeepSeek 按场合分：V4.1 问答讲义体、聊天鱼八股、评论区短句、V4 小说、R1 / V3 华丽文风
+  gemini.md / glm.md        Gemini、GLM：评论随笔和小说分节，带人类对照数字
+  kimi.md / qwen.md         Kimi、千问：目前只有小说数据
   claude.md                 Claude 中文
   claude-en.md              Claude 英文，写英文论文时用
   shared.md                 各家都有的套话

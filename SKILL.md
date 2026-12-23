@@ -1,6 +1,6 @@
 ---
 name: bu-dai-biao
-description: 针对模型的中文 humanizer：按写稿的模型（GPT/Codex、DeepSeek、Claude）路由到对应的口癖清单再改。用户说「去AI味」「说人话」「改得像人写的」「这段一股 GPT/Codex/DeepSeek/Claude 味」「鱼八股」「鱼味」「降AIGC」「知网/维普/万方 AIGC 检测」「论文降 AI 率」，或让你检查一段中文是不是 AI 写的、改掉 AI 腔时使用；反过来，用户说「用 GPT/Codex/DeepSeek/Claude 的腔调写」「模仿某个模型说话」「来段 AI 味的」时也用它；你替用户写文章、报告、文档、论文、文案时也按它来。写或改 PPT 页标题、网页大标题和强调句、视频里打在画面上的重点句时也用（这些地方常在读者只想知道事情时写成命令或口号）。整篇 Word/LaTeX/PDF 论文要出按章节的 AI 率报告、Word 批注或修订稿时，流程交给 ai-check（装了的话），改写仍按本 skill。日常对话回复不用它（GPT 对话里的防御腔由 gpt-nodefense 处理）。不用于写代码和命令。
+description: 针对模型的中文 humanizer：按写稿的模型（GPT/Codex、DeepSeek、Claude、Gemini、GLM、Kimi、千问）路由到对应的口癖清单再改。用户说「去AI味」「说人话」「改得像人写的」「这段一股 GPT/Codex/DeepSeek/Claude/Gemini/Kimi/GLM 味」「鱼八股」「鱼味」「降AIGC」「知网/维普/万方 AIGC 检测」「论文降 AI 率」，或让你检查一段中文是不是 AI 写的、改掉 AI 腔时使用；反过来，用户说「用 GPT/Codex/DeepSeek/Claude 的腔调写」「模仿某个模型说话」「来段 AI 味的」时也用它；你替用户写文章、报告、文档、论文、文案时也按它来。写或改 PPT 页标题、网页大标题和强调句、视频里打在画面上的重点句时也用（这些地方常在读者只想知道事情时写成命令或口号）。整篇 Word/LaTeX/PDF 论文要出按章节的 AI 率报告、Word 批注或修订稿时，流程交给 ai-check（装了的话），改写仍按本 skill。日常对话回复不用它（GPT 对话里的防御腔由 gpt-nodefense 处理）。不用于写代码和命令。
 ---
 
 # 中文去 AI 味（按模型）
@@ -12,7 +12,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
 ## 流程
 
 1. **定模型，路由到 reference**。按下面的顺序决定读哪一份：
-   - 你自己写稿：看系统提示里你的模型名，读自己那一份。GPT / Codex → `references/gpt-codex.md`；Claude → `references/claude.md`（英文稿加 `claude-en.md`）；DeepSeek → `references/deepseek.md`。
+   - 你自己写稿：看系统提示里你的模型名，读自己那一份。GPT / Codex → `references/gpt-codex.md`；Claude → `references/claude.md`（英文稿加 `claude-en.md`）；DeepSeek → `references/deepseek.md`；Gemini、GLM、Kimi、千问 → `gemini.md`、`glm.md`、`kimi.md`、`qwen.md`（按学术、文章、小说分节；这几家只管写作，聊天不用改）。MiniMax、豆包没有可靠清单，按 `shared.md` 改。
    - **GPT-6.3 Astra 例外**：稿子是它写的，或者你自己是 `gpt-6.3-astra`，读简短的 `references/gpt-6.3-astra.md` 就行，不用读核心层。
    - **其他 GPT / Codex 必读核心层**：只要稿子是 GPT 写的，或者你自己是 GPT（gpt-6、gpt-6.1、gpt-6.2、codex 等），动笔前读完 `references/gpt-codex.md`，不能跳过、不能只看扫描结果。核心层把所有口癖归成七类（否定句堆叠、防御与绝对、不像中文的词、播报与推进、废话与篇幅、排版、情感模板），每类有细分句式表和例子；每个细分的全部例子、完整出处和版本数据在扩展层 `references/gpt-codex-more.md`，写报告、长文，或拿不准某条怎么改时再读。
    - 改别人的稿子：用户说了是哪个模型写的，就读那一份。
@@ -36,6 +36,8 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
    | 「不代表」「不能证明」「尚未」「未运行」「本轮」「收据」「口径」「我会先」「说得太绝对」、一段里三四句否定（不是/不用/不代表/别）、满篇分号 | `references/gpt-codex.md`（必读）+ 按需 `gpt-codex-more.md` |
    | 问答稿里整句加粗的判词、「一句话总结」、斜杠和箭头代替句子；聊天里「这条我认」「我记下了」「比刚才稳」（鱼八股）；小说里「不是……而是……」拆成短句、「这就够了」；旧稿里的量子、熵、拓扑 | `references/deepseek.md`（按稿子类型读对应的节） |
    | 写稿时的「不是 A，是 B」对比反转、矫饰比喻、正文里的「其实」「真的」 | `references/claude.md`（只管写作） |
+   | 「往往」「极大地」「瞬间」「紧接着」「死死」「硬生生」 | `references/gemini.md` |
+   | 破折号很密，加上「不是……而是」「真正」；小说里一两个字一段 | `references/glm.md`（Kimi、千问的小说也是破折号多，见各自清单） |
    | 各家都有的套话（赋能、值得注意的是、随着……的发展、未来可期） | `references/shared.md` |
    | 英文稿（load-bearing、"It is not X. It is Y."、"worth sitting with"） | `references/claude-en.md` |
 
