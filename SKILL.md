@@ -41,7 +41,7 @@ AI 味主要来自两处：各家不同的口癖，和后训练养成的信息�
    | 各家都有的套话（赋能、值得注意的是、随着……的发展、未来可期） | `references/shared.md` |
    | 英文稿（load-bearing、"It is not X. It is Y."、"worth sitting with"） | `references/claude-en.md` |
 
-4. **扫描**（可选）：`python3 scripts/scan.py 文件.txt` 列出命中的口癖和位置，帮你别漏。最前面单列的聊天残留（R1–R3：回复语、oaicite 等引用标记、没填的占位符）不管什么场合都要先处理。没有 Python 就人工对照 reference。扫不出口癖时怎么判断，见 `academic-cnki.md`「扫不出口癖时，看有没有具体信息」。
+4. **扫描**（可选）：`python3 scripts/scan.py 文件.txt` 列出命中的口癖和位置，帮你别漏。最前面单列的聊天残留（R1–R3，包括改稿指令、回复语、引用标记和占位符）先看上下文，保留有意引用的材料。没有 Python 就人工对照 reference。学术稿即使零命中，也对照原文看比较项、引文归属和结论范围。读着顺却丢了论点时，查 `references/academic/paired.md`。
 5. **改写**：
    - 只改命中的句子，其他照原样留着。
    - 事实、数字、引用、术语、作者的立场原样保留；原文没有的经历、数据和文献一律留空。

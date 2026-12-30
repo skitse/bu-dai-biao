@@ -525,8 +525,8 @@
    "id": "R1",
    "label": "对话回复语",
    "weight": 0,
-   "re": "以下是(?:为您|为你|我)?(?:修改|润色|改写|扩写|翻译|优化|整理)(?:后|过)的|希望(?:这|以上)[^。！？\\n]{0,12}对(?:您|你)有(?:所)?帮助|作为(?:一个|一名)?(?:AI|人工智能)(?:语言模型|助手)[，,]\\s*我|(?i:\\bHere(?:'s| is) (?:a|the|your) (?:revised|rewritten|polished|improved|updated|edited) (?:version|paragraph|text|draft)\\b|\\bAs an AI (?:language model|assistant)\\b|\\bI hope this helps\\b|\\bCertainly! Here(?:'s| is)\\b)",
-   "hint": "聊天助手的回复语粘进了正文，删掉"
+   "re": "^[ \\t]*(?:根据(?:您|你)(?:的要求|提供的(?:信息|(?:中文)?(?:学术)?论文|文本))[，,][ \\t]*我对(?:其|(?:您提供的)?文本|该(?:中文)?(?:学术)?论文)进行了(?:润色|精炼|改写|重写|扩写)(?=[，,。:：])|(?:文本润色后的(?:样子|结果如下)[：:]|(?:精炼|扩写|润色|改写|重写)后的文本如下[：:]|(?:最后[，,][ \\t]*)?你只需要输出(?:润色|精炼|改写|重写|扩写)后的文本即可[。.]?)[ \\t]*\\r?$)|以下是(?:为您|为你|我)?(?:修改|润色|改写|扩写|翻译|优化|整理)(?:后|过)的|希望(?:这|以上)[^。！？\\n]{0,12}对(?:您|你)有(?:所)?帮助|作为(?:一个|一名)?(?:AI|人工智能)(?:语言模型|助手)[，,]\\s*我|(?i:\\bHere(?:'s| is) (?:a|the|your) (?:revised|rewritten|polished|improved|updated|edited) (?:version|paragraph|text|draft)\\b|\\bAs an AI (?:language model|assistant)\\b|\\bI hope this helps\\b|\\bCertainly! Here(?:'s| is)\\b)",
+   "hint": "核对是否把助手回复或改稿指令粘进了正文。原文引语、研究语料和对照标题保留。"
   },
   {
    "id": "R2",

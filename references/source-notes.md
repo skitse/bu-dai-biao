@@ -10,3 +10,7 @@
 ## 跨学科语料
 
 [筛选、案例取舍和统计](../evidence/academic-2026-12/README.md)记录了期刊来源和未取得的材料。[ydli-ai/CSL](https://github.com/ydli-ai/CSL) 0f1ac0626d584cd3c72f8be26d329eb4f967cfd0，2023-06-19，项目标注 Apache-2.0。只取基准数据做写法统计和例句定位。分学科改法是本项目的编辑判断，原作者没有给这些句子标注 AI 身份。
+
+## 多模型同题改稿
+
+[配对方法、候选池与案例裁决](../evidence/paired-2026-12/README.md)。[TaoZhen1110/CUDRT](https://github.com/TaoZhen1110/CUDRT) 6909dcfe85724c14db187bf6b32060d3ff1399f1，未见可确认原稿再分发权的许可。读取公开数据和提示词源码，未执行仓库脚本。R1 扩充为本项目自行编写。[Zhiyin 回答](https://huggingface.co/datasets/zake7749/chinese-writing-benchmark) 标注 Apache-2.0，[评审集](https://huggingface.co/datasets/zake7749/chinese-writing-bench-judgements) 标注 CC BY-NC-ND 4.0。仅列统计和原始位置。模型、任务、版本不可互换。
